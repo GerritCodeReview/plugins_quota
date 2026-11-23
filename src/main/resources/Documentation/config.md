@@ -361,7 +361,7 @@ specific task and queue combination. Example:
 
 Queue names can be found at `GET /config/server/tasks/ HTTP/1.0`
 
-Quotas apply per namespace, so a task group can be limited for one set of
+Quotas apply per namespace, so a task type can be limited for one set of
 projects alone. For example, to stop one namespace from filling the batch index
 queue:
 
@@ -383,7 +383,7 @@ Additionally, to scope the user use `maxStartForTaskForUserForQueue` or
 
 Here `userA` is parked past 20 concurrent interactive uploadpacks, and may only
 exceed 10 while at least one thread would remain idle. Both keys apply solely to
-the named user, task group and queue; every other user is unaffected.
+the named user, task type and queue; every other user is unaffected.
 
 The configured name must be the username of an existing account. It is looked up
 once when the configuration is read and matched on the username stored on that
@@ -403,7 +403,7 @@ or to make it applicable for every user:
 Here `maxStartPerUserForTaskForQueue` parks every user past 20 concurrent
 uploadpacks, while `softMaxStartPerUserForTaskForQueue` lets a user exceed 10 only
 while at least one thread would remain idle. Tasks outside the configured task
-group are not counted against either limit.
+type are not counted against either limit.
 
 We can also reserve a certain amount of the queue's capacity for specific project
 namespaces using `minStartForQueue`.
@@ -438,7 +438,7 @@ This quota cannot be defined in fallback quota section.
 ```
 
 The configuration reserves 2 interactive threads for `userA`'s tasks on android
-projects, regardless of the task group. The configured name is looked up the
+projects, regardless of the task type. The configured name is looked up the
 same way as for `maxStartForTaskForUserForQueue` above.
 
 We can also cap how many tasks are allowed to sit parked (waiting on any of

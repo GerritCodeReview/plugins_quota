@@ -21,8 +21,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Configuration of the quotas scoped to a task group, a user and a queue, i.e. {@code <limit>
- * <taskGroup> <user> <queue>}.
+ * Configuration of the quotas scoped to a task type, a user and a queue, i.e. {@code <limit>
+ * <taskType> <user> <queue>}.
  */
 public class TaskForUserForQueueConfig {
   private static final Logger log = LoggerFactory.getLogger(TaskForUserForQueueConfig.class);
@@ -30,14 +30,14 @@ public class TaskForUserForQueueConfig {
   public static final Pattern CONFIG_PATTERN =
       Pattern.compile(
           "(\\d+)\\s+"
-              + TaskParser.TASK_GROUP_PATTERN
+              + TaskParser.TASK_TYPE_PATTERN
               + "\\s+"
               + TaskParser.USER_PATTERN
               + "\\s+(.+)");
 
   public interface Factory {
     TaskQuota create(
-        QuotaSection quotaSection, String queueName, String user, String taskGroup, int limit);
+        QuotaSection quotaSection, String queueName, String user, String taskType, int limit);
   }
 
   /**

@@ -235,7 +235,7 @@ public class TaskQuotasTest {
     assertTrue(taskQuotas.isReadyToStart(u_x_a_1));
     taskQuotas.onStart(u_x_a_1);
 
-    // running: user_a: 2 user_b: 0 (user_a is at the max, every task group counting towards it)
+    // running: user_a: 2 user_b: 0 (user_a is at the max, every task type counting towards it)
     Task<?> r_x_a_1 = task(INTERACTIVE.getName(), receivePackTask(PROJECT_X, USER_A));
     assertTrue(taskQuotas.isReadyToStart(r_x_a_1));
     taskQuotas.onStart(r_x_a_1);
@@ -387,7 +387,7 @@ public class TaskQuotasTest {
     assertTrue(taskQuotas.isReadyToStart(u_a_1));
     taskQuotas.onStart(u_a_1);
 
-    // receivepack is a different task group and is not limited by this soft max
+    // receivepack is a different task type and is not limited by this soft max
     Task<?> r_a_1 = task(INTERACTIVE.getName(), receivePackTask(PROJECT_X, USER_A));
     assertTrue(taskQuotas.isReadyToStart(r_a_1));
     taskQuotas.onStart(r_a_1);
@@ -457,7 +457,7 @@ public class TaskQuotasTest {
   }
 
   @Test
-  public void testSoftMaxStartForTaskForUserForQueueWithRegexTaskGroup()
+  public void testSoftMaxStartForTaskForUserForQueueWithRegexTaskType()
       throws ConfigInvalidException {
     TaskQuotas taskQuotas =
         taskQuotas(
@@ -526,7 +526,7 @@ public class TaskQuotasTest {
     assertTrue(taskQuotas.isReadyToStart(u_b_1));
     taskQuotas.onStart(u_b_1);
 
-    // receivepack is a different task group and is not limited by this soft max
+    // receivepack is a different task type and is not limited by this soft max
     Task<?> r_a_1 = task(INTERACTIVE.getName(), receivePackTask(PROJECT_X, USER_A));
     assertTrue(taskQuotas.isReadyToStart(r_a_1));
     taskQuotas.onStart(r_a_1);
@@ -846,7 +846,7 @@ public class TaskQuotasTest {
   }
 
   @Test
-  public void testPoolSharedAcrossDifferentTaskGroups() throws ConfigInvalidException {
+  public void testPoolSharedAcrossDifferentTaskTypes() throws ConfigInvalidException {
     TaskQuotas taskQuotas =
         taskQuotas(
             5,
@@ -1088,7 +1088,7 @@ public class TaskQuotasTest {
   }
 
   @Test
-  public void testMaxStartWithRegexTaskGroup() throws ConfigInvalidException {
+  public void testMaxStartWithRegexTaskType() throws ConfigInvalidException {
     TaskQuotas taskQuotas =
         taskQuotas(
             2,

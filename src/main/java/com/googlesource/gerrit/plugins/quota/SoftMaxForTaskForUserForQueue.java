@@ -23,8 +23,8 @@ public class SoftMaxForTaskForUserForQueue extends SoftMaxForTaskForQueue {
   private final String user;
 
   public SoftMaxForTaskForUserForQueue(
-      QuotaSection quotaSection, String queueName, String user, String taskGroup, int softMax) {
-    super(quotaSection, queueName, taskGroup, softMax);
+      QuotaSection quotaSection, String queueName, String user, String taskType, int softMax) {
+    super(quotaSection, queueName, taskType, softMax);
     this.user = user;
   }
 
@@ -42,6 +42,6 @@ public class SoftMaxForTaskForUserForQueue extends SoftMaxForTaskForQueue {
   public String toString() {
     return KEY
         + ": softMax [%d], task [%s], user [%s], queue [%s], namespace [%s]"
-            .formatted(softMax, taskGroup, user, queueName, quotaSection.getNamespace());
+            .formatted(softMax, taskType, user, queueName, quotaSection.getNamespace());
   }
 }

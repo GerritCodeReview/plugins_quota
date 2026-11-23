@@ -24,19 +24,19 @@ public class SoftMaxPerUserForTaskForQueue extends SoftMaxPerUserForQueue {
   public static final Logger log = LoggerFactory.getLogger(SoftMaxPerUserForTaskForQueue.class);
   public static final String KEY = "softMaxStartPerUserForTaskForQueue";
 
-  private final String taskGroup;
-  private final TaskGroup group;
+  private final String taskType;
+  private final TaskType type;
 
   public SoftMaxPerUserForTaskForQueue(
-      QuotaSection quotaSection, String queueName, String taskGroup, int softMax) {
+      QuotaSection quotaSection, String queueName, String taskType, int softMax) {
     super(quotaSection, softMax, queueName);
-    this.taskGroup = taskGroup;
-    this.group = new TaskGroup(taskGroup);
+    this.taskType = taskType;
+    this.type = new TaskType(taskType);
   }
 
   @Override
   public boolean isApplicable(WorkQueue.Task<?> task) {
-    return group.isApplicable(task) && super.isApplicable(task);
+    return type.isApplicable(task) && super.isApplicable(task);
   }
 
   public static Optional<TaskQuota> build(QuotaSection qs, String cfg) {
@@ -55,6 +55,6 @@ public class SoftMaxPerUserForTaskForQueue extends SoftMaxPerUserForQueue {
   public String toString() {
     return KEY
         + ": softMax [%d], task [%s], queue [%s], namespace [%s]"
-            .formatted(limit, taskGroup, queue.getName(), quotaSection.getNamespace());
+            .formatted(limit, taskType, queue.getName(), quotaSection.getNamespace());
   }
 }

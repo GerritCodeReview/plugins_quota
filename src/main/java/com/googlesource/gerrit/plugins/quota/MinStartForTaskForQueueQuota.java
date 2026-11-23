@@ -42,11 +42,11 @@ public class MinStartForTaskForQueueQuota extends MinStartQuota {
       return Optional.empty();
     }
 
-    TaskGroup taskGroup = new TaskGroup(matcher.group(2));
+    TaskType taskType = new TaskType(matcher.group(2));
     reservation(qs)
         .capacity(Integer.parseInt(matcher.group(1)))
         .onQueue(matcher.group(3))
-        .matching(taskGroup::isApplicable)
+        .matching(taskType::isApplicable)
         .register();
 
     return Optional.empty();

@@ -17,19 +17,19 @@ package com.googlesource.gerrit.plugins.quota;
 import com.google.gerrit.server.git.WorkQueue;
 
 public abstract class TaskQuotaForTask extends TaskQuotaWithPermits {
-  protected final TaskGroup taskGroup;
+  protected final TaskType taskType;
 
-  public TaskQuotaForTask(String taskGroup, int permits) {
-    this(taskGroup, new Permits(permits));
+  public TaskQuotaForTask(String taskType, int permits) {
+    this(taskType, new Permits(permits));
   }
 
-  protected TaskQuotaForTask(String taskGroup, Permits permits) {
+  protected TaskQuotaForTask(String taskType, Permits permits) {
     super(permits);
-    this.taskGroup = new TaskGroup(taskGroup);
+    this.taskType = new TaskType(taskType);
   }
 
   @Override
   public boolean isApplicable(WorkQueue.Task<?> task) {
-    return taskGroup.isApplicable(task);
+    return taskType.isApplicable(task);
   }
 }

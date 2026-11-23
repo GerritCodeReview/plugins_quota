@@ -31,21 +31,21 @@ public class TaskQuotaForTaskForQueue extends TaskQuotaForTask {
           "(\\d+|"
               + POOL_PREFIX
               + "[A-Za-z][\\w-]*)\\s+"
-              + TaskParser.TASK_GROUP_PATTERN
+              + TaskParser.TASK_TYPE_PATTERN
               + "\\s+(.+)");
   public final String queueName;
   protected final QuotaSection quotaSection;
 
   public TaskQuotaForTaskForQueue(
-      QuotaSection quotaSection, String queueName, String taskGroup, int maxStart) {
-    super(taskGroup, maxStart);
+      QuotaSection quotaSection, String queueName, String taskType, int maxStart) {
+    super(taskType, maxStart);
     this.quotaSection = quotaSection;
     this.queueName = queueName;
   }
 
   public TaskQuotaForTaskForQueue(
-      QuotaSection quotaSection, String queueName, String taskGroup, Permits pooled) {
-    super(taskGroup, pooled);
+      QuotaSection quotaSection, String queueName, String taskType, Permits pooled) {
+    super(taskType, pooled);
     this.quotaSection = quotaSection;
     this.queueName = queueName;
   }
@@ -62,7 +62,7 @@ public class TaskQuotaForTaskForQueue extends TaskQuotaForTask {
       return Optional.empty();
     }
     String token = matcher.group(1);
-    String taskGroup = matcher.group(2);
+    String taskType = matcher.group(2);
     String queueName = matcher.group(3);
     if (token.startsWith(POOL_PREFIX)) {
       String poolName = token.substring(POOL_PREFIX.length());
@@ -72,20 +72,20 @@ public class TaskQuotaForTaskForQueue extends TaskQuotaForTask {
         return Optional.empty();
       }
       try {
-        return Optional.of(new TaskQuotaForTaskForQueue(qs, queueName, taskGroup, pool.permits()));
+        return Optional.of(new TaskQuotaForTaskForQueue(qs, queueName, taskType, pool.permits()));
       } catch (IllegalStateException e) {
         log.error("Invalid pool reference in [{}]: {}", cfg, e.getMessage());
         return Optional.empty();
       }
     }
     return Optional.of(
-        new TaskQuotaForTaskForQueue(qs, queueName, taskGroup, Integer.parseInt(token)));
+        new TaskQuotaForTaskForQueue(qs, queueName, taskType, Integer.parseInt(token)));
   }
 
   @Override
   public String toString() {
     return KEY
         + ": task [%s], queue [%s], permits [%d], namespace [%s]"
-            .formatted(taskGroup, queueName, permits.max(), quotaSection.getNamespace());
+            .formatted(taskType, queueName, permits.max(), quotaSection.getNamespace());
   }
 }

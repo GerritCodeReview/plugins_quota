@@ -30,7 +30,7 @@ public class TaskQuotaForTaskForUserForQueue extends TaskQuotaForTaskForQueue {
           "(\\d+|"
               + POOL_PREFIX
               + "[A-Za-z][\\w-]*)\\s+"
-              + TaskParser.TASK_GROUP_PATTERN
+              + TaskParser.TASK_TYPE_PATTERN
               + "\\s+"
               + TaskParser.USER_PATTERN
               + "\\s+(.+)");
@@ -38,14 +38,14 @@ public class TaskQuotaForTaskForUserForQueue extends TaskQuotaForTaskForQueue {
   private final String user;
 
   public TaskQuotaForTaskForUserForQueue(
-      QuotaSection quotaSection, String queueName, String user, String taskGroup, int maxStart) {
-    super(quotaSection, queueName, taskGroup, maxStart);
+      QuotaSection quotaSection, String queueName, String user, String taskType, int maxStart) {
+    super(quotaSection, queueName, taskType, maxStart);
     this.user = user;
   }
 
   public TaskQuotaForTaskForUserForQueue(
-      QuotaSection quotaSection, String queueName, String user, String taskGroup, Permits pooled) {
-    super(quotaSection, queueName, taskGroup, pooled);
+      QuotaSection quotaSection, String queueName, String user, String taskType, Permits pooled) {
+    super(quotaSection, queueName, taskType, pooled);
     this.user = user;
   }
 
@@ -62,7 +62,7 @@ public class TaskQuotaForTaskForUserForQueue extends TaskQuotaForTaskForQueue {
       return Optional.empty();
     }
     String token = matcher.group(1);
-    String taskGroup = matcher.group(2);
+    String taskType = matcher.group(2);
     String queueName = matcher.group(4);
     Optional<String> user = userResolver.storedUsername(matcher.group(3), KEY);
     if (user.isEmpty()) {
@@ -78,7 +78,7 @@ public class TaskQuotaForTaskForUserForQueue extends TaskQuotaForTaskForQueue {
       try {
         return Optional.of(
             new TaskQuotaForTaskForUserForQueue(
-                qs, queueName, user.get(), taskGroup, pool.permits()));
+                qs, queueName, user.get(), taskType, pool.permits()));
       } catch (IllegalStateException e) {
         log.error("Invalid pool reference in [{}]: {}", cfg, e.getMessage());
         return Optional.empty();
@@ -86,13 +86,13 @@ public class TaskQuotaForTaskForUserForQueue extends TaskQuotaForTaskForQueue {
     }
     return Optional.of(
         new TaskQuotaForTaskForUserForQueue(
-            qs, queueName, user.get(), taskGroup, Integer.parseInt(token)));
+            qs, queueName, user.get(), taskType, Integer.parseInt(token)));
   }
 
   @Override
   public String toString() {
     return KEY
         + ": task [%s], user [%s], queue [%s], permits [%d], namespace [%s]"
-            .formatted(taskGroup, user, queueName, permits.max(), quotaSection.getNamespace());
+            .formatted(taskType, user, queueName, permits.max(), quotaSection.getNamespace());
   }
 }

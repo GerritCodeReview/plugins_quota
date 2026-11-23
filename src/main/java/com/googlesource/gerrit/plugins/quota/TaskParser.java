@@ -25,12 +25,12 @@ import java.util.stream.Collectors;
 
 public class TaskParser {
   /**
-   * Task names each group applies to, matched against the start of the task string. Gerrit
-   * registers a Git command under several names (see {@code DefaultCommandModule}) and all of them
-   * reach the work queue, so all have to count against the same quota. An index task name ends in
-   * the change number, so the entry stops before it.
+   * Task names each type applies to, matched against the start of the task string. Gerrit registers
+   * a Git command under several names (see {@code DefaultCommandModule}) and all of them reach the
+   * work queue, so all have to count against the same quota. An index task name ends in the change
+   * number, so the entry stops before it.
    */
-  public static final Map<String, Set<String>> SUPPORTED_TASKS_BY_GROUP =
+  public static final Map<String, Set<String>> SUPPORTED_TASKS_BY_TYPE =
       Map.of(
           "uploadpack",
           Set.of("git-upload-pack", "git upload-pack", "git-upload-archive", "git upload-archive"),
@@ -46,23 +46,23 @@ public class TaskParser {
     INDEX_TASKS;
   }
 
-  /** A group missing from here resolves to no project, so groups added later must be listed. */
-  public static final Map<String, TaskKind> KIND_BY_GROUP =
+  /** A type missing from here resolves to no project, so types added later must be listed. */
+  public static final Map<String, TaskKind> KIND_BY_TYPE =
       Map.of(
           "uploadpack", TaskKind.GIT_COMMANDS,
           "receivepack", TaskKind.GIT_COMMANDS,
           "index", TaskKind.INDEX_TASKS);
 
   public static final Map<String, TaskKind> KIND_BY_TASK =
-      KIND_BY_GROUP.entrySet().stream()
+      KIND_BY_TYPE.entrySet().stream()
           .flatMap(
-              group ->
-                  SUPPORTED_TASKS_BY_GROUP.get(group.getKey()).stream()
-                      .map(task -> Map.entry(task, group.getValue())))
+              type ->
+                  SUPPORTED_TASKS_BY_TYPE.get(type.getKey()).stream()
+                      .map(task -> Map.entry(task, type.getValue())))
           .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue));
 
-  public static final String TASK_GROUP_PATTERN =
-      "(\\^[^$]*\\$|" + String.join("|", SUPPORTED_TASKS_BY_GROUP.keySet()) + ")";
+  public static final String TASK_TYPE_PATTERN =
+      "(\\^[^$]*\\$|" + String.join("|", SUPPORTED_TASKS_BY_TYPE.keySet()) + ")";
 
   // Copied over the logic from core's ExternalId since they are not exposed.
   private static final String USER_PATTERN_FIRST_REGEX = "[a-zA-Z0-9]";
@@ -101,14 +101,14 @@ public class TaskParser {
    * result stays correct if a task name is ever a prefix of another.
    */
   public static Optional<String> matchedTask(String taskStr) {
-    return SUPPORTED_TASKS_BY_GROUP.values().stream()
+    return SUPPORTED_TASKS_BY_TYPE.values().stream()
         .flatMap(Set::stream)
         .filter(taskStr::startsWith)
         .max(Comparator.comparingInt(String::length));
   }
 
-  public static boolean matchesGroup(String taskStr, String taskGroup) {
-    Set<String> supported = SUPPORTED_TASKS_BY_GROUP.get(taskGroup);
+  public static boolean matchesType(String taskStr, String taskType) {
+    Set<String> supported = SUPPORTED_TASKS_BY_TYPE.get(taskType);
     return supported != null && supported.stream().anyMatch(taskStr::startsWith);
   }
 }

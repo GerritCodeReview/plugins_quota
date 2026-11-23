@@ -32,13 +32,13 @@ import org.junit.Test;
 public class TestNamespaceMatching {
 
   private static final Set<String> UPLOAD_PACK_ALIASES =
-      TaskParser.SUPPORTED_TASKS_BY_GROUP.get("uploadpack");
+      TaskParser.SUPPORTED_TASKS_BY_TYPE.get("uploadpack");
 
   private static final Set<String> RECEIVE_PACK_ALIASES =
-      TaskParser.SUPPORTED_TASKS_BY_GROUP.get("receivepack");
+      TaskParser.SUPPORTED_TASKS_BY_TYPE.get("receivepack");
 
   private static final Set<String> INDEX_TASK_PREFIXES =
-      TaskParser.SUPPORTED_TASKS_BY_GROUP.get("index");
+      TaskParser.SUPPORTED_TASKS_BY_TYPE.get("index");
 
   private static final ImmutableSet<String> GIT_ALIASES =
       ImmutableSet.<String>builder()
@@ -69,8 +69,8 @@ public class TestNamespaceMatching {
   }
 
   @Test
-  public void taskGroupPattern() {
-    Pattern pattern = Pattern.compile(TaskParser.TASK_GROUP_PATTERN);
+  public void taskTypePattern() {
+    Pattern pattern = Pattern.compile(TaskParser.TASK_TYPE_PATTERN);
     assertTrue(pattern.matcher("uploadpack").matches());
     assertTrue(pattern.matcher("receivepack").matches());
     assertTrue(pattern.matcher("index").matches());
@@ -98,24 +98,24 @@ public class TestNamespaceMatching {
   }
 
   @Test
-  public void taskGroupMatchesEveryCommandAlias() {
+  public void taskTypeMatchesEveryCommandAlias() {
     for (String alias : UPLOAD_PACK_ALIASES) {
       Task<?> task = task(alias + " /example.git (admin)");
-      assertTrue(alias, new TaskGroup("uploadpack").isApplicable(task));
-      assertFalse(alias, new TaskGroup("receivepack").isApplicable(task));
+      assertTrue(alias, new TaskType("uploadpack").isApplicable(task));
+      assertFalse(alias, new TaskType("receivepack").isApplicable(task));
     }
 
     for (String alias : RECEIVE_PACK_ALIASES) {
       Task<?> task = task(alias + " /example.git (admin)");
-      assertTrue(alias, new TaskGroup("receivepack").isApplicable(task));
-      assertFalse(alias, new TaskGroup("uploadpack").isApplicable(task));
+      assertTrue(alias, new TaskType("receivepack").isApplicable(task));
+      assertFalse(alias, new TaskType("uploadpack").isApplicable(task));
     }
 
     for (String prefix : INDEX_TASK_PREFIXES) {
       Task<?> task = task(prefix + "1234 example");
-      assertTrue(prefix, new TaskGroup("index").isApplicable(task));
-      assertFalse(prefix, new TaskGroup("uploadpack").isApplicable(task));
-      assertFalse(prefix, new TaskGroup("receivepack").isApplicable(task));
+      assertTrue(prefix, new TaskType("index").isApplicable(task));
+      assertFalse(prefix, new TaskType("uploadpack").isApplicable(task));
+      assertFalse(prefix, new TaskType("receivepack").isApplicable(task));
     }
   }
 

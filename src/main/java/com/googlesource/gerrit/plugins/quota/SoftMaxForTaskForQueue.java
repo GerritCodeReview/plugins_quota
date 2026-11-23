@@ -27,26 +27,26 @@ public class SoftMaxForTaskForQueue implements TaskQuota {
   public static final String KEY = "softMaxStartForTaskForQueue";
 
   protected final QuotaSection quotaSection;
-  protected final String taskGroup;
+  protected final String taskType;
   protected final String queueName;
   protected final int softMax;
-  private final TaskGroup group;
+  private final TaskType type;
   private final QueueManager.Queue queue;
   private final Set<Integer> runningTaskIds = ConcurrentHashMap.newKeySet();
 
   public SoftMaxForTaskForQueue(
-      QuotaSection quotaSection, String queueName, String taskGroup, int softMax) {
+      QuotaSection quotaSection, String queueName, String taskType, int softMax) {
     this.quotaSection = quotaSection;
     this.queueName = queueName;
-    this.taskGroup = taskGroup;
+    this.taskType = taskType;
     this.softMax = softMax;
-    this.group = new TaskGroup(taskGroup);
+    this.type = new TaskType(taskType);
     this.queue = QueueManager.Queue.fromKey(queueName);
   }
 
   @Override
   public boolean isApplicable(WorkQueue.Task<?> task) {
-    return group.isApplicable(task) && task.getQueueName().equals(queueName);
+    return type.isApplicable(task) && task.getQueueName().equals(queueName);
   }
 
   @Override
@@ -75,6 +75,6 @@ public class SoftMaxForTaskForQueue implements TaskQuota {
   public String toString() {
     return KEY
         + ": softMax [%d], task [%s], queue [%s], namespace [%s]"
-            .formatted(softMax, taskGroup, queueName, quotaSection.getNamespace());
+            .formatted(softMax, taskType, queueName, quotaSection.getNamespace());
   }
 }

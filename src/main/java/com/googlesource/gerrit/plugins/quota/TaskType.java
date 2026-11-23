@@ -17,13 +17,13 @@ package com.googlesource.gerrit.plugins.quota;
 import com.google.gerrit.server.git.WorkQueue;
 import java.util.regex.Pattern;
 
-public class TaskGroup {
-  public final String taskGroup;
+public class TaskType {
+  public final String taskType;
   protected final Pattern taskRegex;
 
-  public TaskGroup(String taskGroup) {
-    this.taskGroup = taskGroup;
-    this.taskRegex = isRegex(taskGroup) ? Pattern.compile(taskGroup) : null;
+  public TaskType(String taskType) {
+    this.taskType = taskType;
+    this.taskRegex = isRegex(taskType) ? Pattern.compile(taskType) : null;
   }
 
   public boolean isApplicable(WorkQueue.Task<?> task) {
@@ -31,10 +31,10 @@ public class TaskGroup {
       return taskRegex.matcher(task.toString()).find();
     }
 
-    return TaskParser.matchesGroup(task.toString(), taskGroup);
+    return TaskParser.matchesType(task.toString(), taskType);
   }
 
-  private static boolean isRegex(String taskGroup) {
-    return taskGroup != null && taskGroup.startsWith("^") && taskGroup.endsWith("$");
+  private static boolean isRegex(String taskType) {
+    return taskType != null && taskType.startsWith("^") && taskType.endsWith("$");
   }
 }
