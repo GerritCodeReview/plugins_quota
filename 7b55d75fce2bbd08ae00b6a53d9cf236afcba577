@@ -52,6 +52,23 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dce7b92_be6b5c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5365848
+      },
+      "writtenOn": "2026-12-02T11:11:28Z",
+      "side": 1,
+      "message": "No SVG, it can carry script. This matches the existing rationale in IMAGE_MIME_PATTERN.\nServe with X-Content-Type-Options: no sniff and an immutable cache header.\nOrigins outside the allow list stay rendered as text, so reading a comment cannot leak the reader\u0027s IP address and user agent to a third party.",
+      "revId": "7b55d75fce2bbd08ae00b6a53d9cf236afcba577",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a332c0_147e00b7",
@@ -69,6 +86,24 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf7cb9a_99034af4",
+        "filename": "src/main/resources/Documentation/config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5365848
+      },
+      "writtenOn": "2026-12-02T11:11:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "90a332c0_147e00b7",
+      "revId": "7b55d75fce2bbd08ae00b6a53d9cf236afcba577",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193b04b5_123891a7",
@@ -82,6 +117,24 @@
       "writtenOn": "2026-12-02T07:06:47Z",
       "side": 1,
       "message": "fallback",
+      "revId": "7b55d75fce2bbd08ae00b6a53d9cf236afcba577",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0610f7a0_3ddcdf60",
+        "filename": "src/main/resources/Documentation/config.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 5365848
+      },
+      "writtenOn": "2026-12-02T11:11:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "193b04b5_123891a7",
       "revId": "7b55d75fce2bbd08ae00b6a53d9cf236afcba577",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
